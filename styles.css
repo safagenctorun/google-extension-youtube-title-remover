@@ -1,0 +1,13 @@
+:is(
+  html[data-yt-clean-fullscreen="true"]:fullscreen,
+  html[data-yt-clean-fullscreen="true"] :fullscreen
+)
+  :is(
+    .ytPlayerOverlayVideoDetailsRendererTitle,
+    .ytPlayerOverlayVideoDetailsRendererSingleLineTitle,
+    .ytPlayerOverlayVideoDetailsRendererSubtitle,
+    .ytPlayerOverlayVideoDetailsRendererHideSubtitle,
+    .ytp-title-text
+  ) {
+  opacity: 0 !important;
+}

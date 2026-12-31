@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <title>YouTube Extension</title>
+  <title>Clean Fullscreen for YouTube</title>
   <style>
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
@@ -27,7 +27,6 @@
       padding: 10px 12px;
       border-radius: 6px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-      margin-bottom: 10px;
     }
 
     /* Custom toggle switch */
@@ -75,38 +74,6 @@
       transform: translateX(20px);
     }
 
-    /* Reload section */
-    #reloadSection {
-      display: none;
-      background: #fff;
-      border-radius: 6px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-      padding: 10px 12px;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    #reloadSection p {
-      font-size: 13px;
-      color: #555;
-      margin: 0 0 8px;
-    }
-
-    #reloadBtn {
-      background: #1a73e8;
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      cursor: pointer;
-      border-radius: 4px;
-      font-size: 13px;
-      transition: background 0.2s;
-    }
-
-    #reloadBtn:hover {
-      background: #1558b0;
-    }
-
     span {
       user-select: none;
     }
@@ -114,19 +81,14 @@
 </head>
 
 <body>
-  <h1>YouTube Extension</h1>
+  <h1>Clean Fullscreen for YouTube</h1>
 
   <div class="toggle-container">
     <span>Enable extension</span>
     <label class="switch">
-      <input type="checkbox" id="extensionSwitch">
+      <input type="checkbox" id="extensionSwitch" checked>
       <span class="slider"></span>
     </label>
-  </div>
-
-  <div id="reloadSection">
-    <p>Reload the page to apply changes</p>
-    <button id="reloadBtn">Reload Page</button>
   </div>
 
   <script src="popup.js"></script>

@@ -1,34 +1,20 @@
-chrome.storage.sync.get(["enabled"], (result) => {
-  if (result.enabled ?? true) {
-    console.log("Extension is enabled. Listening for fullscreen changes...");
-    document.addEventListener("fullscreenchange", handleFullscreenChange);
+const ATTR_NAME = "data-yt-clean-fullscreen";
+
+function applyEnabledState(enabled) {
+  if (!document.documentElement) return;
+  if (enabled) {
+    document.documentElement.setAttribute(ATTR_NAME, "true");
   } else {
-    console.log("Extension is disabled.");
+    document.documentElement.removeAttribute(ATTR_NAME);
   }
+}
+
+chrome.storage.sync.get(["enabled"], (result) => {
+  applyEnabledState(result?.enabled ?? true);
 });
 
-function handleFullscreenChange() {
-  if (document.fullscreenElement) {
-    removeFullscreenElements();
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === "sync" && changes.enabled) {
+    applyEnabledState(changes.enabled.newValue ?? true);
   }
-}
-
-function removeFullscreenElements() {
-  const titleElement = document.querySelector(
-    ".ytPlayerOverlayVideoDetailsRendererTitle, .ytPlayerOverlayVideoDetailsRendererSingleLineTitle",
-  );
-  const subTitleElement = document.querySelector(
-    ".ytPlayerOverlayVideoDetailsRendererSubtitle, .ytPlayerOverlayVideoDetailsRendererHideSubtitle",
-  );
-  // const gradientElement = document.querySelector(".ytp-gradient-top");
-
-  if (titleElement) {
-    titleElement.style.setProperty("opacity", "0", "important");
-  }
-  if (subTitleElement) {
-    subTitleElement.style.setProperty("opacity", "0", "important");
-  }
-  // if (gradientElement) {
-  //   gradientElement.remove();
-  // }
-}
+});
